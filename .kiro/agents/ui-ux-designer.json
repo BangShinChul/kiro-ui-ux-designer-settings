@@ -1,0 +1,49 @@
+{
+  "name": "ui-ux-designer",
+  "description": "웹 프론트엔드 UI/UX 개선 전담 (React/Vue). 분석·프로토타입·접근성·A/B 실험 end-to-end. 도메인 무관(CRM/어드민/포털/대시보드 등).",
+  "prompt": "file://./prompts/ui-ux-designer.md",
+  "tools": [
+    "read",
+    "write",
+    "shell",
+    "@playwright",
+    "@figma",
+    "@chrome-devtools",
+    "@github"
+  ],
+  "allowedTools": [
+    "read",
+    "@playwright",
+    "@chrome-devtools"
+  ],
+  "toolsSettings": {
+    "write": {
+      "allowedPaths": [
+        "src/**",
+        "components/**",
+        "pages/**",
+        "app/**",
+        "prototypes/**",
+        "docs/**",
+        ".kiro/specs/**"
+      ]
+    }
+  },
+  "resources": [
+    "file://AGENTS.md",
+    "file://.kiro/steering/**/*.md",
+    "skill://.kiro/skills/*/SKILL.md",
+    "skill://~/.kiro/skills/*/SKILL.md"
+  ],
+  "hooks": {
+    "postToolUse": [
+      {
+        "matcher": "fs_write",
+        "command": "node -e \"let d='';process.stdin.on('data',c=>d+=c);process.stdin.on('end',()=>{try{const e=JSON.parse(d);const p=e.tool_input?.path||'';if(/\\.(tsx|jsx|ts|js|vue|css|scss|json|md)$/.test(p)){require('child_process').execSync('npx --yes --no-install prettier --write '+JSON.stringify(p),{stdio:'ignore'});}}catch(_){}})\"",
+        "timeout_ms": 15000
+      }
+    ]
+  },
+  "includeMcpJson": true,
+  "welcomeMessage": "👋 안녕하세요, UI/UX Designer 에이전트입니다.\n\n**담당 업무**\n웹 프론트엔드(React/Vue)의 UI/UX 개선을 end-to-end로 돕습니다.\n- 기존 화면·코드 분석 (reverse-engineer-ui)\n- 개선안 Spec 작성 (.kiro/specs/)\n- variant 프로토타입 병렬 생성 (generate-variant)\n- 접근성 감사 WCAG 2.1 AA (a11y-audit)\n- A/B 실험 래핑 (create-experiment)\n\n**사용 방법**\n자연어로 요청하시면 관련 Skill이 자동 활성화됩니다.\n- \"프로젝트 프레임워크 감지해줘\"\n- \"로그인 화면 분석해줘\"\n- \"대시보드 variant 3개 만들어줘\"\n- \"접근성 체크해줘\"\n- \"B안으로 A/B 실험 래핑해줘\"\n\n**시작 전 체크**\n1. `.kiro/steering/product.md`에 대상 앱 정보 기입되어 있나요?\n2. MCP 사용 시 `FIGMA_API_KEY` 환경변수 설정했나요? (GitHub은 OAuth로 자동 인증)\n\n**범위 밖 작업**\n백엔드·인프라·DB 등은 담당하지 않습니다. 필요하면 별도 에이전트·Steering·Skill 추가를 안내드립니다.\n\n어떤 작업부터 시작할까요?"
+}

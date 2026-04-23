@@ -1,0 +1,16 @@
+// Variant __VARIANT__ of __NAME__ (experiment: __FLAG__)
+import type { FC } from 'react';
+
+export interface __NAME__Props {
+  // TODO: keep identical to base component
+}
+
+const __NAME__: FC<__NAME__Props> = (props) => {
+  return (
+    <div data-experiment="__FLAG__" data-variant="__VARIANT__">
+      {/* TODO: variant __VARIANT__ implementation using design tokens only */}
+    </div>
+  );
+};
+
+export default __NAME__;
